@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mural de Avisos - Escola Municipal Saber e Futuro</title>
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts - Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Quicksand:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- Manifest PWA -->
+    <link rel="manifest" href="manifest.webmanifest">
+    
+    <meta name="theme-color" content="#2A62D9">
+
+    <style>
+        body { font-family: 'Fredoka', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen bg-amber-50 text-slate-800">
+
+    <!-- Link pular para conteúdo (Acessibilidade) -->
+    <a href="#conteudo-principal" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-sky-700 text-white px-3 py-2 rounded">
+        Ir para o conteúdo principal
+    </a>
+
+    <!-- Cabeçalho Personalizado -->
+    <header class="bg-sky-600 text-white shadow-md">
+        <div class="max-w-5x1 mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-3xl font-bold">Escola Municipal Saber e Futuro</h1>
+                <p class="mt-1 text-sky-100">Mural de Avisos — Acessível, responsivo e instalável (PWA).</p>
+            </div>
+        </div>
+    </header>
+
+    <main id="app" class="max-w-5x1 mx-auto px-4 pb-24">
+        <!-- Navegação responsiva atualizada com "Arquivados" -->
+        <nav class="mt-4" aria-label="Navegação principal">
+            <button class="md:hidden inline-flex items-center gap-2 rounded bg-sky-600 px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-sky-400"
+                @click="menuAberto = !menuAberto"
+                :aria-expanded="menuAberto.toString()"
+                aria-controls="menu-principal">
+                Menu
+            </button>
+
+            <ul id="menu-principal" class="mt-3 md:mt-0 md:flex md:gap-6 font-medium text-sky-700" :class="menuAberto ? 'block' : 'hidden md:flex'">
+                <li><a class="hover:underline focus:outline-none focus:ring-2 focus:ring-sky-400" href="#inicio">Início</a></li>
+                <li><a class="hover:underline focus:outline-none focus:ring-2 focus:ring-sky-400" href="#mural">Mural de Avisos</a></li>
+                <li><a class="hover:underline focus:outline-none focus:ring-2 focus:ring-sky-400" href="#avisos-ativos">Avisos Ativos</a></li>
+                <li><a class="hover:underline focus:outline-none focus:ring-2 focus:ring-sky-400" href="#avisos-arquivados">Arquivados</a></li>
+            </ul>
+        </nav>
+
+        <!-- Seção de boas-vindas -->
+        <section id="inicio" id="conteudo-principal" aria-labelledby="sec-intro" class="bg-white rounded-xl shadow p-6 mt-6">
+            <h2 id="sec-intro" class="text-xl font-semibold text-sky-700">Boas-vindas à Comunidade Escolar</h2>
+            <p class="mt-2 text-slate-600">Fique por dentro de tudo o que acontece na nossa escola de forma rápida e acessível.</p>
+            
+            <div class="mt-4 p-4 bg-sky-50 rounded-lg inline-block">
+                <p>Visualizações do Mural hoje: <strong class="text-sky-700">{{ contador }}</strong></p>
+                <button class="mt-2 inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-white hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-400"
+                    aria-label="Registrar minha visualização no mural"
+                    @click="contador++">
+                    Confirmar Leitura (+1)
+                </button>
+            </div>
+            
+            <img src="icons/fotoescola.png" alt="Fachada ilustrativa ou pátio da Escola Municipal Saber e Futuro" class="rounded-xl shadow-md mt-6 max-h-64 w-full object-cover">
+        </section>
+
+        <!-- Formulário de Cadastro de Avisos -->
+        <section id="mural" aria-labelledby="insc" class="bg-white rounded-xl shadow p-6 mt-6">
+            <h2 id="insc" class="text-xl font-semibold text-sky-700">Publicar Novo Aviso (Secretaria/Professores)</h2>
+            <form class="mt-4 space-y-3" @submit.prevent="adicionarInscrito">
+                <div>
+                    <label for="nome" class="block font-medium">Título do Aviso / Evento</label>
+                    <input id="nome" v-model="form.nome" required class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400" aria-describedby="d-nome" placeholder="Ex: Reunião de Pais e Mestres">
+                    <small id="d-nome" class="text-slate-500">Obrigatório</small>
+                </div>
+
+                <div>
+                    <label for="turma" class="block font-medium">Turma ou Segmento Alvo</label>
+                    <input id="turma" v-model="form.turma" required class="mt-1 w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400" aria-describedby="d-turma" placeholder="Ex: 2º ano A ou Todo o Ensino Fundamental">
+                    <small id="d-turma" class="text-slate-500">Ex.: 2° ano A</small>
+                </div>
+
+                <button class="rounded bg-sky-600 px-4 py-2 text-white hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-400" aria-label="Fixar aviso no mural">Fixar no Mural</button>
+            </form>
+        </section>
+
+        <!-- Mural de Avisos Ativos -->
+        <section id="avisos-ativos" aria-labelledby="lista" class="bg-white rounded-xl shadow p-6 mt-6">
+            <h2 id="lista" class="text-xl font-semibold text-sky-700">Mural de Avisos Ativos</h2>
+            
+            <p v-if="inscritos.length === 0" class="mt-3 text-slate-500 italic">Nenhum aviso ativo no momento.</p>
+
+            <ul class="mt-3 space-y-3">
+                <li v-for="(i, idx) in inscritos" :key="'ativo-'+idx" class="flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                    <div class="flex flex-col">
+                        <span class="font-semibold text-slate-800">{{ i.nome }}</span>
+                        <span class="text-sm text-slate-500">Público: {{ i.turma }}</span>
+                    </div>
+                    <!-- Botão alterado para acionar a função de arquivar -->
+                    <button class="rounded bg-amber-100 text-amber-800 px-3 py-1 hover:bg-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                        @click="arquivarAviso(idx)" aria-label="Arquivar este aviso">
+                        Arquivar
+                    </button>
+                </li>
+            </ul>
+
+            <p class="mt-4 text-slate-700 font-medium">Total de avisos fixados: <span class="text-sky-700 font-bold">{{ inscritos.length }}</span></p>
+        </section>
+
+        <!-- NOVA SEÇÃO: Avisos Arquivados -->
+        <section id="avisos-arquivados" aria-labelledby="lista-arquivados" class="bg-slate-100 rounded-xl border-2 border-dashed border-slate-300 p-6 mt-6">
+            <h2 id="lista-arquivados" class="text-xl font-semibold text-slate-600">Avisos Arquivados (Histórico)</h2>
+            
+            <p v-if="arquivados.length === 0" class="mt-3 text-slate-500 italic">Nenhum aviso arquivado ainda.</p>
+
+            <ul class="mt-3 space-y-3">
+                <li v-for="(i, idx) in arquivados" :key="'arquivado-'+idx" class="flex items-center justify-between gap-3 border-b border-slate-200 pb-3 opacity-75">
+                    <div class="flex flex-col">
+                        <span class="font-medium text-slate-700 line-through">{{ i.nome }}</span>
+                        <span class="text-xs text-slate-500">Público anterior: {{ i.turma }}</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <!-- Permite devolver o aviso ao mural ativo caso clique por engano -->
+                        <button class="rounded bg-sky-100 text-sky-700 text-xs px-2 py-1 hover:bg-sky-200 focus:outline-none"
+                            @click="desarquivarAviso(idx)" aria-label="Mover de volta para os avisos ativos">
+                            Ativar novamente
+                        </button>
+                        <button class="rounded bg-rose-100 text-rose-700 text-xs px-2 py-1 hover:bg-rose-200 focus:outline-none"
+                            @click="excluirDefinitivo(idx)" aria-label="Excluir aviso permanentemente">
+                            Excluir
+                        </button>
+                    </div>
+                </li>
+            </ul>
+
+            <p class="mt-4 text-slate-600 text-sm">Total de itens no histórico: <span class="font-bold">{{ arquivados.length }}</span></p>
+        </section>
+    </main>
+
+    <footer class="max-w-5x1 mx-auto px-4 py-8 text-sm text-slate-500 border-t border-slate-200 mt-12">
+        <p>© 2026 Escola Municipal Saber e Futuro — Projeto de Extensão Front-end</p>
+    </footer>
+
+    <!-- Vue 3 (CDN, produção) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <!-- App -->
+    <script src="main.js"></script>
+
+    <!-- Registro do Service Worker (PWA) -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js');
+            });
+        }
+    </script>
+</body>
+</html>
